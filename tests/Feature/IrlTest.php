@@ -87,7 +87,7 @@ it('can work without cache', function () {
 });
 
 it('reports INSEE errors without caching them', function () {
-    Http::fake(['*' => Http::sequence()->push('Bad gateway', 502)->push(fixture('001515333'))]);
+    Http::fake(['*' => Http::sequence()->push('Bad gateway', 502)->push(inseeFixture('001515333'))]);
 
     expect(fn () => Irl::latest())->toThrow(InseeUnavailable::class);
     expect(Irl::latest()->value)->toBe('148.06');

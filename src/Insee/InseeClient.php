@@ -30,21 +30,11 @@ final class InseeClient
             return $this->download($territory);
         }
 
-        $series = $this->cache->remember(
+        return $this->cache->remember(
             $this->cacheKey($territory),
             $this->cacheSeconds,
             fn (): IndexSeries => $this->download($territory),
         );
-
-        if ($series instanceof IndexSeries) {
-            return $series;
-        }
-
-        // An entry this package did not write: replace it.
-        $series = $this->download($territory);
-        $this->cache->put($this->cacheKey($territory), $series, $this->cacheSeconds);
-
-        return $series;
     }
 
     public function forget(Territory $territory): void

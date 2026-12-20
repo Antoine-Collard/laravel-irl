@@ -16,7 +16,15 @@ foreach (Territory::cases() as $territory) {
     $url = 'https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/'.$territory->seriesId()
         .'?startPeriod='.$territory->ownSeriesStartsAt().'&detail=dataonly';
 
-    $xml = file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 20]]));
+    $xml = false;
+
+    for ($attempt = 1; $attempt <= 3 && $xml === false; $attempt++) {
+        $xml = @file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 30]]));
+
+        if ($xml === false) {
+            sleep(5 * $attempt);
+        }
+    }
 
     if ($xml === false) {
         fwrite(STDERR, "Could not read {$url}\n");

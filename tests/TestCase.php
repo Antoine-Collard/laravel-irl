@@ -30,7 +30,7 @@ abstract class TestCase extends Orchestra
         Http::fake(function ($request) {
             preg_match('#SERIES_BDM/(\d+)#', $request->url(), $matches);
 
-            return Http::response(fixture($matches[1]), 200, ['Content-Type' => 'application/xml']);
+            return Http::response(inseeFixture($matches[1]), 200, ['Content-Type' => 'application/xml']);
         });
     }
 }

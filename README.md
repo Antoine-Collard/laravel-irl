@@ -24,7 +24,7 @@ Revising a rent looks like one line of arithmetic. In practice:
 composer require antoine-collard/laravel-irl
 ```
 
-Laravel 11, 12 and 13, PHP 8.2 or later. No API key: the INSEE BDM API is public.
+Laravel 12 and 13, PHP 8.2 or later. No API key: the INSEE BDM API is public.
 
 Optionally publish the config (endpoint, timeout, cache duration and store):
 
@@ -123,7 +123,7 @@ Series are read from the [INSEE BDM SDMX API](https://www.insee.fr/fr/informatio
 ## Quality
 
 - Every amount is a decimal string; calculations run on integers.
-- Pest tests on PHP 8.2 to 8.5 and Laravel 11 to 13, against real INSEE responses.
+- Pest tests on PHP 8.2 to 8.5 and Laravel 12 and 13, against real INSEE responses.
 - Larastan at level max, Pint.
 - A weekly CI job reads the live INSEE series, so a change of API or format is caught before users notice.
 

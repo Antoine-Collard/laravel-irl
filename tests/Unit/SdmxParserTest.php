@@ -6,7 +6,7 @@ use AntoineCollard\LaravelIrl\Quarter;
 use AntoineCollard\LaravelIrl\Territory;
 
 it('reads a real INSEE response', function () {
-    $series = (new SdmxParser)->parse(fixture('001515333'), Territory::Mainland);
+    $series = (new SdmxParser)->parse(inseeFixture('001515333'), Territory::Mainland);
 
     expect($series)->toHaveCount(15)
         ->and((string) $series->values[0]->quarter)->toBe('2023-Q1')
@@ -16,14 +16,14 @@ it('reads a real INSEE response', function () {
 });
 
 it('keeps each territory apart', function () {
-    $series = (new SdmxParser)->parse(fixture('010760507'), Territory::Corsica);
+    $series = (new SdmxParser)->parse(inseeFixture('010760507'), Territory::Corsica);
 
     expect($series->find(Quarter::of(2025, 2))?->value)->toBe('144.56')
         ->and($series->latest()?->territory)->toBe(Territory::Corsica);
 });
 
 it('refuses a response for another series', function () {
-    (new SdmxParser)->parse(fixture('001515333'), Territory::Overseas);
+    (new SdmxParser)->parse(inseeFixture('001515333'), Territory::Overseas);
 })->throws(InseeUnavailable::class, 'series 010760509 has no observation');
 
 it('refuses what is not XML', function () {
