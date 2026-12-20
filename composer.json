@@ -1,0 +1,71 @@
+{
+    "name": "antoine-collard/laravel-irl",
+    "description": "French rent revision for Laravel: official IRL indices from INSEE (mainland, Corsica, overseas departments), exact revised rent and the legal checks of the 1989 law.",
+    "keywords": [
+        "laravel",
+        "irl",
+        "insee",
+        "loyer",
+        "revision",
+        "rent",
+        "france",
+        "bail"
+    ],
+    "homepage": "https://github.com/Antoine-Collard/laravel-irl",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Antoine Collard",
+            "homepage": "https://antoine-collard.fr",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^11.44 || ^12.0 || ^13.0",
+        "illuminate/contracts": "^11.44 || ^12.0 || ^13.0",
+        "illuminate/http": "^11.44 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.44 || ^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "pestphp/pest": "^3.0 || ^4.0 || ^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AntoineCollard\\LaravelIrl\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AntoineCollard\\LaravelIrl\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "check": [
+            "pint --test",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AntoineCollard\\LaravelIrl\\IrlServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
